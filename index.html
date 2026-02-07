@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Love Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            overflow: hidden;
+        }
+
+        /* Scene backgrounds */
+        #scene1 {
+            background: linear-gradient(135deg, #ff4d8d, #ff99cc);
+        }
+
+        #scene2 {
+            background: #000;
+        }
+
+        /* Scenes */
+        .scene {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Torch */
+        #torch {
+            position: absolute;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 42px;
+            transition: 1s;
+        }
+
+        /* Circles */
+        .circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: #ff7eb9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: black;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            position: absolute;
+            transition: 1s;
+            opacity: .4;
+        }
+
+        .active {
+            background: yellow;
+            opacity: 1;
+            box-shadow: 0 0 40px gold, 0 0 80px pink;
+            transform: scale(1.1);
+        }
+
+        /* Positions */
+        #c1 {
+            top: 18%;
+            left: 10%;
+        }
+
+        #c2 {
+            top: 18%;
+            right: 10%;
+        }
+
+        #c3 {
+            bottom: 28%;
+            left: 10%;
+        }
+
+        #c4 {
+            bottom: 28%;
+            right: 10%;
+        }
+
+        /* Button */
+        #btn {
+            position: absolute;
+            bottom: 20px;
+            background: red;
+            color: white;
+            padding: 18px 50px;
+            border-radius: 50px;
+            font-size: 22px;
+            box-shadow: 0 0 30px red;
+            animation: pulse 1s infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1)
+            }
+
+            to {
+                transform: scale(1.1)
+            }
+        }
+
+        /* Heart */
+        #heart {
+            font-size: 100px;
+            transition: .4s;
+        }
+
+        #burst {
+            display: none;
+            font-size: 60px;
+            color: pink;
+            text-shadow: 0 0 40px pink;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scene 1 -->
+    <div id="scene1" class="scene">
+
+        <div id="torch">🔦</div>
+
+        <div id="c1" class="circle"></div>
+        <div id="c2" class="circle"></div>
+        <div id="c3" class="circle"></div>
+        <div id="c4" class="circle"></div>
+
+        <div id="btn">Tap ❤️</div>
+    </div>
+
+    <!-- Scene 2 -->
+    <div id="scene2" class="scene" style="display:none;">
+        <div id="heart">❤️</div>
+        <div id="burst">I Love U ❤️</div>
+    </div>
+
+    <script>
+        let tap = 0;
+        let heartTap = 0;
+
+        const texts = [
+            "I’ve loved you secretly for a long time…",
+            "I want to share my whole life with you…",
+            "I will always stand by you no matter what…",
+            "If you love me, tap 10 times on the next heart…"
+        ];
+
+        // Angles for each circle (from center bottom)
+        const angles = [-35, 35, -145, 145];
+
+        btn.onclick = () => {
+            tap++;
+
+            if (tap <= 4) {
+                torch.style.transform = "translateX(-50%) rotate(" + angles[tap - 1] + "deg)";
+
+                let c = document.getElementById("c" + tap);
+                c.classList.add("active");
+                c.innerText = texts[tap - 1];
+            }
+
+            if (tap == 4) {
+                setTimeout(() => {
+                    scene1.style.display = "none";
+                    scene2.style.display = "flex";
+                }, 2000);
+            }
+        };
+
+        scene2.onclick = () => {
+            heartTap++;
+            heart.style.transform = "scale(" + (1 + heartTap * 0.15) + ")";
+            if (heartTap == 10) {
+                heart.style.display = "none";
+                burst.style.display = "block";
+            }
+        };
+    </script>
+
+</body>
+
+</html>
